@@ -3,6 +3,7 @@ import CustomError from "../pages/errors/CustomError.vue";
 import PostIndex from "../pages/posts/PostIndex.vue";
 import SignUp from "../pages/users/SignUp.vue";
 import Login from "../pages/auth/Login.vue";
+import PostShow from "../pages/posts/PostShow.vue";
 
 // ui를 나타내는게 아니라 어떤 컴포넌트를 연결할것인지 만드는거 로직적인 그래서 vue파일로 만드는게 아니라고함.
 const routes = [
@@ -28,10 +29,15 @@ const routes = [
   // ---------------
   // 게시글 관련
   // ---------------
-  {
+  {                 // 게시글 목록
     path: '/posts', // localhost로 접속하는 경로  => 라우팅 경로 설정 
     component: PostIndex, // 어느한 경로로 왔을때 연결한 컴포넌트로 출력 => 해당 경로로 이동할 때 렌더링할 컴포넌트 지정
     //자동경로가 안뜨면 단축키 ctrl + sapce 해야함!
+  },
+
+  {
+    path: '/posts/:id',  // 게시글 상세
+    component: PostShow,
   },
   // ---------------
   // 에러 관련
