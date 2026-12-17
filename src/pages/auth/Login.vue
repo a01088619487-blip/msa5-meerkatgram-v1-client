@@ -38,7 +38,7 @@ const handleSubmit = () =>{
       
       <div class="field">
         <label for="email" class="field-label">이메일</label>
-        <input type="email" class="input" id="emial" placeholder="user@example.com" v-model="loginForm.email">
+        <input type="email" class="input" id="email" placeholder="user@example.com" v-model="loginForm.email">
         <p class="msg-error" v-if="valiedErros.email">{{valiedErros.email}}</p>
       </div>
       
@@ -46,6 +46,7 @@ const handleSubmit = () =>{
         <label for="password" class="field-label">비밀번호</label>
         <input type="password" class="input" id="password" placeholder="비밀번호" v-model="loginForm.password">
         <p class="msg-error" v-if="valiedErros.password">{{valiedErros.password}}</p>
+        
       </div>
 
       <button type="submit" class="btn btn-block">로그인</button>
