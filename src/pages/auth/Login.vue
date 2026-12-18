@@ -1,8 +1,14 @@
 <script setup>
 import { ref } from 'vue';
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRouter } from 'vue-router';
 import loginValidator from '../../utils/validator/domain/auth/loginValidator';
+import myAxios from '../../api/myAxios';
+import { useAuthStore } from '../../store/useAuthStore';
+
 // import { email, password } from '../../utils/validator/rule/userRule'; 이거 자동완성 시키면안도 ㅐㅠ
+
+const authStore =useAuthStore(); // ahthStore 가져오기(useAuthStore.ja에 export const useAuthStore = defineStore('authStore' 이거?)
+const router = useRouter();// 사진 1번과의 차이 설명원함
 
 const loginForm =ref({
   email: '',
@@ -14,7 +20,7 @@ const valiedErros = ref({
   password: '',
 });
 
-const handleSubmit = () =>{
+const handleSubmit = async() =>{
   //유효성 검사
   valiedErros.value.email = loginValidator.email(loginForm.value.email);
 
@@ -25,6 +31,20 @@ const handleSubmit = () =>{
     return;
   }
   // 로그인 API호출 
+  // const response = await myAxios.post('/api/auth/login',loginForm.value); 를 try-catch문으로 바꿀꺼임
+  // loginForm으로 전달해주면된다.
+  // console.log(response);
+  try {
+     const response = await myAxios.post('/api/auth/login',loginForm.value);
+    authStore.setAuthState(response.data.payload.user,response.data.payload.accessToken);
+      // ▶ 먼저 저장하고
+    
+    router.replace('/posts'); // replace() : Web History를 남기지 않고 설정한 페이지로 이동 
+    // ▶ 그다음 이동. 로그인에 실패하면 catch로 가서 이 줄은 실행 안 됨
+  } catch (error) {
+    console.error(error);
+    
+  }
 
 
 }
