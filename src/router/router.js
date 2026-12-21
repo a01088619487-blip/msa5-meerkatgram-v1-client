@@ -79,7 +79,7 @@ const router = createRouter({
 }); // 모르면 외우래 ㅠ 이거 고정임!!
 
 //네비게이션 가드 : Vue Router에서 각 네비게이션들에 특정 로직을 실행하고 싶을 때
-router.beforeEach((to,from, next)=>{
+router.beforeEach(async (to,from, next)=>{
   // 바깥에 쓰면 Pinia가 등록되기 전에 실행돼서 에러 → 화면을 옮길 때 실행되는 안쪽에 쓴다
   //to: 내가어디로 이동할 정보?,from: 어디서로부터 왓음?, next:네비게이션 가드 다음가드처리 실행하고싶을때
   
@@ -88,6 +88,16 @@ router.beforeEach((to,from, next)=>{
   // 바깥: main.js가 이 파일을 가져올 때 바로 실행됨 → Pinia 등록(.use(createPinia())) 전이라 에러
   // 안쪽: 화면을 옮길 때 실행됨 → Pinia가 이미 준비되어 있어서 사용 가능
   const authStore = useAuthStore();
+
+  // AccessToken(인증)이 없을 때 && 토큰 재발급 시도를 한번도 하지 않았을 때(useAuthStore.js->useAuthStore) -> 토큰 재발급 요청 시도
+  if (!authStore.isLoggedIn && !authStore.isReissued ) {
+    // 토큰 재발급 처리가 실패해도 오류처리를 하지않고, 비로그인 상태로 후속처리 진행
+    await authStore.reissue();
+
+    
+  }
+
+
   
   // 인증이 필요한 페이지인데,로그인이 안된 경우 -> 이때는 로그인페이지로 이동 해주면 됨 
   if(to.meta.requiresAuth && !authStore.isLoggedIn) { 
