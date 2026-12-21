@@ -1,6 +1,7 @@
 <script setup>// serup이빠져잇으면 오류가 날수잇음
 import { RouterLink, useRouter } from 'vue-router';
 import { useAuthStore } from '../store/useAuthStore';
+import myAxios from '../api/myAxios';
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -17,10 +18,15 @@ const redirectSignUp = () =>{
 }
 
 //로그아웃
-const logout = () => {
-  // TODO : 로그아웃 구현시 작업 계속
+const logout = async () => {
+  try {
+    await myAxios.post('/api/auth/logout');// assses 토큰을 !써야한다? 
+  } catch (error) {
+    
+  }
   authStore.clearAuthStore(); 
   // clearAuthStore -> useAuthStore.js에 -> 3. Actionsconst clearAuthStore = () =>{ isLoggedIn.value = false;..
+
 }
 
 

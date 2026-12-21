@@ -30,6 +30,6 @@ const myAxios = axios.create({
   // 추후에 쿠키 개발할때 다시 설명해주신다고 하심. .그래도 나는 지금도 궁금한뒈..사진4번
 
 });
-
+ //TODO : 인터셉터 기능 22일에 진행 
 export default myAxios;
 // 이걸 반드시 해야지 내보진다고함! 왜!? 
