@@ -1,7 +1,10 @@
 <script setup>// serup이빠져잇으면 오류가 날수잇음
 import { RouterLink, useRouter } from 'vue-router';
+import { useAuthStore } from '../store/useAuthStore';
 
 const router = useRouter();
+const authStore = useAuthStore();
+
 
 // 로그인 
 const redirectLogin = () =>{
@@ -13,6 +16,13 @@ const redirectSignUp = () =>{
   router.push('/sign-up');
 }
 
+//로그아웃
+const logout = () => {
+  // TODO : 로그아웃 구현시 작업 계속
+  authStore.clearAuthStore(); 
+  // clearAuthStore -> useAuthStore.js에 -> 3. Actionsconst clearAuthStore = () =>{ isLoggedIn.value = false;..
+}
+
 
 </script>
 
@@ -22,12 +32,23 @@ const redirectSignUp = () =>{
     <!-- RouterLink를 슬때 자동연결 해서 import { RouterLink,..}추가가 된것을 확인할수있다 -->
     <!-- 라우터링크를 만들어서 이건 지움. <a class="logo" href="/">Meerkatgram</a> -->
     <div class="header-actions">
-      <button class="btn btn-outline"
+      <button 
+        v-if="!authStore.isLoggedIn"
+        class="btn btn-outline"
         @click="redirectLogin()">로그인</button> 
         <!-- 유지 보수 관리 할때는 자바스크립트 용어로 쓰면  함수로 위로  먼저 정해주고 함수를 호출하는 방식으로 하는게 좋음  -->
       
-      <button class="btn btn-small"
+      <button 
+        v-if="!authStore.isLoggedIn"
+        class="btn btn-small"
         @click="redirectSignUp()">회원가입</button>
+
+        <button  
+        v-if="authStore.isLoggedIn"
+        class="btn btn-small"
+        @click="logout()">로그아웃</button>
+
+
     </div>
   </header>
 </template>
