@@ -1,4 +1,5 @@
 import axios from "axios";
+import { useAuthStore } from "../store/useAuthStore";
 
 // axios.get('http://localhost:8080/api/posts') 이러한 중복되는 설정들을 잡고 갈거임 그래서 이건 아님
 // 저 3번줄을 만들엇을때 import 가 생김
@@ -30,6 +31,19 @@ const myAxios = axios.create({
   // 추후에 쿠키 개발할때 다시 설명해주신다고 하심. .그래도 나는 지금도 궁금한뒈..사진4번
 
 });
+ //Request Interceptor
+ myAxios.interceptors.request.use((config)=>{
+  //자동으로 config가 주입이 된다늑네 무슨말이징? use가 3개의 파라미터를 받는다? 성공햇을때 실패햇을때 옵션? 뭐.. 로직이 무엇인가에 대해 적는거고 파라미터 config(Axios)가 객체다?
+  const authStore = useAuthStore();
 
+  // TODO : 엑세스 토큰이 만료 될시, API 서버로의 요청이 모두 401 에러가 발생한다.
+  // - 새로고침으로 해결은 되나,유저의 편의성을 위해서 추후 처리 추가 필요.
+  
+
+  //엑세스 토큰이 있으면 Header의 Aythorization에 Bearer토큰을 셋팅
+  if (authStore.accessToken){
+    config.headers.Authorization = `Bearer ${authStore.accessToken}` ; //`Bearer ` 한칸띄우는 이유가 키워드 의 토큰 ?
+  }
+  return config;
+ });
 export default myAxios;
-// 이걸 반드시 해야지 내보진다고함! 왜!? 
