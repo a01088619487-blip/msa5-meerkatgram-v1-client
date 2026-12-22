@@ -20,11 +20,13 @@ const redirectSignUp = () =>{
 //로그아웃
 const logout = async () => {
   try {
-    await myAxios.post('/api/auth/logout');// assses 토큰을 !써야한다? 
+    await myAxios.post('/api/auth/logout'); 
+    authStore.clearAuthStore(); 
   } catch (error) {
-    
+    console.error(error);
+    alert('로그아웃 처리에 실패했습니다.');
   }
-  authStore.clearAuthStore(); 
+
   // clearAuthStore -> useAuthStore.js에 -> 3. Actionsconst clearAuthStore = () =>{ isLoggedIn.value = false;..
 
 }
