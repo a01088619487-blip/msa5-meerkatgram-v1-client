@@ -59,7 +59,7 @@ export const nickname =(val) =>{
     return '닉네임은 필수입니다.'
   }
   if(!regex.test(val)){
-    return '닉네임은 영어 대소문자, 한글,숫자, _,20자 이하로 입렵해 주세요.'
+    return '닉네임은 영어 대소문자, 한글,숫자, _,20자 이하로 입력해 주세요.'
   }
   return '';
 } 
